@@ -1,15 +1,18 @@
 from django.db import models
 from django.utils import timezone
+from tinymce.models import HTMLField 
 
 
 class Post(models.Model):
     title = models.CharField(max_length=200)
-    text = models.TextField()
+    text = HTMLField()
     created_date = models.DateTimeField(default=timezone.now)
     published_date = models.DateTimeField(blank=True, null=True)
+    header_image = models.ImageField(upload_to='post_images/', blank=True,null=True)
+    category = models.CharField(max_length=100)
 
     def __str__(self):
-        return self.title
+        return self.title 
 
 class Comment(models.Model):
     post = models.ForeignKey('blog.Post', on_delete=models.CASCADE, related_name='comments')
